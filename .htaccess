@@ -1,0 +1,25 @@
+Options -Indexes
+DirectoryIndex index.html index.php
+
+<IfModule mod_mime.c>
+    AddHandler application/x-httpd-php .html .htm
+    AddType application/x-httpd-php .html .htm
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Gizli admin endpoint yönlendirmesi
+    RewriteRule ^hahahaosbirciyimbenhaha/?$ index.html?admin_route=1 [L,QSA]
+
+    # .env ve .db dosyalarına dışarıdan doğrudan erişimi engelle
+    RewriteRule ^\.env$ - [F,L]
+    RewriteRule \.db$ - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
